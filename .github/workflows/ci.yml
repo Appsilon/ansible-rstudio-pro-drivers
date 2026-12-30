@@ -45,12 +45,22 @@ jobs:
         include:
           - distro: ubuntu2004
             platform: instance
+            ansible-version: '>=2.11.5,<2.17'
           - distro: ubuntu2204
             platform: instance
+            ansible-version: '>=2.11.5'
           - distro: ubuntu2404
             platform: instance
+            ansible-version: '>=2.11.5'
           - distro: ubi9
             platform: instance-rh
+            ansible-version: '>=2.11.5'
+          - distro: ubuntu2604
+            platform: instance
+            ansible-version: '>=2.11.5'
+          - distro: ubi10
+            platform: instance-rh
+            ansible-version: '>=2.11.5'
 
     steps:
       - name: Check out the codebase
@@ -64,7 +74,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install test dependencies
-        run: pip install -r requirements.txt
+        run: pip install 'ansible-core${{ matrix.ansible-version }}' molecule molecule-plugins[docker] docker
 
       - name: Run Molecule tests
         run: |
